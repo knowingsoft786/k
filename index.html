@@ -77,7 +77,7 @@
 
         /* Portrait Backdrop Glow */
         .portrait-glow {
-            background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.32) 0%, rgba(59, 130, 246, 0.14) 45%, transparent 72%);
+            background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.34) 0%, rgba(59, 130, 246, 0.16) 45%, transparent 72%);
         }
 
         /* Interactive Spotlight + 3D Tilt Surface */
@@ -207,8 +207,8 @@
     </header>
 
     <main>
-        <!-- 1. HERO SECTION -->
-        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-grid-pattern">
+        <!-- 1. HERO SECTION (Compact Left Text + Large Right Photo) -->
+        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-14 overflow-hidden bg-grid-pattern">
             <!-- Interactive Engineering Mesh Canvas -->
             <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
 
@@ -217,70 +217,76 @@
             <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/15 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-                    <!-- Hero Text Content -->
-                    <div class="lg:col-span-7 text-center lg:text-left space-y-6 order-2 lg:order-1">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-medium">
-                            <span class="relative flex h-2.5 w-2.5">
+                    <!-- Compact Left Hero Text Content -->
+                    <div class="lg:col-span-4 text-center lg:text-left space-y-4 order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium">
+                            <span class="relative flex h-2 w-2">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
                             </span>
-                            Available for Software Engineering & Architecture Roles
+                            Engineering & Architecture
                         </div>
 
-                        <div class="space-y-3">
-                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                        <div class="space-y-1.5">
+                            <h1 class="font-display text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
                                 Er. MD. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-400">KHURSID ALAM</span>
                             </h1>
-                            <p class="font-display text-lg sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 tracking-wide min-h-[2rem]">
+                            <p class="font-display text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 min-h-[1.5rem]">
                                 <span id="typed-role" class="typing-cursor">Software Engineer</span>
                             </p>
                         </div>
 
-                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            Building scalable web platforms, resilient backend services, and automation workflows with clean code, strong security practices, and measurable product impact.
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
+                            Scalable web platforms, resilient backends, and automation workflows.
                         </p>
 
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                            <a href="#projects" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all">
-                                View Projects
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <a href="#projects" class="magnetic-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+                                Projects
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                                 </svg>
                             </a>
-                            <a href="#contact" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
-                                Get in Touch
+                            <a href="#contact" class="magnetic-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                                Contact
                             </a>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+                            <span>knowingsoft786@gmail.com</span>
+                            <span class="hidden sm:inline">•</span>
+                            <span>+977 9845268652</span>
                         </div>
                     </div>
 
-                    <!-- Hero Portrait (khursid.png) -->
-                    <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                        <div id="portrait-frame" class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center animate-float">
-                            <div class="absolute inset-0 portrait-glow rounded-full blur-2xl scale-110"></div>
-                            <div class="absolute inset-0 rounded-3xl border border-indigo-500/20 dark:border-indigo-400/20 rotate-3 transition-transform duration-500"></div>
+                    <!-- Large Right Hero Portrait (khursid.png) -->
+                    <div class="lg:col-span-8 flex justify-center order-1 lg:order-2">
+                        <div id="portrait-frame" class="relative w-full max-w-3xl h-[360px] sm:h-[460px] lg:h-[560px] xl:h-[600px] flex items-center justify-center animate-float">
+                            <div class="absolute -inset-3 portrait-glow rounded-[2.5rem] blur-2xl"></div>
+                            <div class="absolute inset-0 rounded-[2rem] border border-indigo-500/20 dark:border-indigo-400/20 rotate-1 transition-transform duration-500"></div>
 
-                            <div class="relative w-full h-full rounded-3xl bg-gradient-to-b from-slate-200/70 via-indigo-50/40 to-white/90 dark:from-slate-800/80 dark:via-slate-900/90 dark:to-slate-950 border border-white/60 dark:border-slate-700/70 shadow-2xl shadow-indigo-900/15 overflow-hidden flex items-end justify-center pt-4 px-2">
-                                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400"></div>
+                            <div class="relative w-full h-full rounded-[2rem] bg-gradient-to-b from-slate-200/70 via-indigo-50/40 to-white/90 dark:from-slate-800/80 dark:via-slate-900/90 dark:to-slate-950 border border-white/60 dark:border-slate-700/70 shadow-2xl shadow-indigo-900/20 overflow-hidden">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 z-10"></div>
 
                                 <img
                                     src="khursid.png"
                                     alt="Portrait of Er. MD. KHURSID ALAM"
-                                    class="w-full h-full object-contain object-bottom drop-shadow-2xl select-none"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/500x500/1e293b/818cf8?text=Er.+Khursid+Alam';"
+                                    class="w-full h-full object-cover object-top select-none"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/1200x900/1e293b/818cf8?text=Er.+Khursid+Alam';"
                                 >
                             </div>
 
-                            <div class="absolute -bottom-4 -left-4 sm:-left-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-3">
+                            <div class="absolute -bottom-4 left-4 sm:left-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-3 z-20">
                                 <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Primary Role</p>
-                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Software Engineer</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Code · Build · Innovate</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Software Engineer & Architect</p>
                                 </div>
                             </div>
                         </div>
@@ -391,7 +397,7 @@
                     <div class="tilt-card group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
                         <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582 4 8 4s8-1.79 8-4"></path>
                             </svg>
                         </div>
                         <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">Backend & Data</h3>
@@ -861,8 +867,8 @@
                 hero?.addEventListener('pointermove', (e) => {
                     if (!portrait) return;
                     const rect = hero.getBoundingClientRect();
-                    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-                    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+                    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+                    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
                     portrait.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
                 });
                 hero?.addEventListener('pointerleave', () => {
