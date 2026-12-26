@@ -11,8 +11,8 @@ Files included in this ZIP:
 8. downloads.html (Downloads)
 9. blog.html (Blog)
 10. contact.html (Contact)
-- assets/css/style.css
-- assets/js/nav.js
+- style.css
+- nav.js
 
 Note: Place your `khursid.png` image in the same folder as `index.html` after extracting.
 Contact: +977 9845268652 | Bishrampur Rural Municipality - 3, Bara, Nepal
