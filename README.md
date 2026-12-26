@@ -8,7 +8,7 @@ Files included in this ZIP:
 5. portfolio.html (Portfolio)
 6. portfolio-details.html (Portfolio Details)
 7. team.html (Team)
-8. pricing.html (Pricing)
+8. downloads.html (Downloads)
 9. blog.html (Blog)
 10. contact.html (Contact)
 - assets/css/style.css
