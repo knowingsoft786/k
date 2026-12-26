@@ -1,1071 +1,289 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Er. MD. KHURSID ALAM | Software Engineer & Architect</title>
-
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        },
-                        slate: {
-                            850: '#151e32',
-                            950: '#020617',
-                        }
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Custom Styles for Scroll Reveal, Spotlight & Motion -->
-    <style>
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Engineering Grid Pattern Background */
-        .bg-grid-pattern {
-            background-size: 32px 32px;
-            background-image:
-                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-        }
-        .dark .bg-grid-pattern {
-            background-image:
-                linear-gradient(to right, rgba(99, 102, 241, 0.09) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(99, 102, 241, 0.09) 1px, transparent 1px);
-        }
-
-        /* Portrait Backdrop Glow */
-        .portrait-glow {
-            background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.34) 0%, rgba(59, 130, 246, 0.16) 45%, transparent 72%);
-        }
-
-        /* Interactive Spotlight + 3D Tilt Surface */
-        .tilt-card {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .tilt-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                360px circle at var(--mx, 50%) var(--my, 50%),
-                rgba(99, 102, 241, 0.16),
-                transparent 65%
-            );
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .tilt-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Typing Cursor */
-        .typing-cursor::after {
-            content: "|";
-            margin-left: 2px;
-            color: #6366f1;
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        /* Active Nav Indicator */
-        .nav-link.is-active {
-            color: #4f46e5;
-            background-color: rgba(99, 102, 241, 0.1);
-        }
-        .dark .nav-link.is-active {
-            color: #818cf8;
-            background-color: rgba(99, 102, 241, 0.16);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal, .tilt-card, .animate-float {
-                transition: none !important;
-                animation: none !important;
-                transform: none !important;
-                opacity: 1 !important;
-            }
-            .typing-cursor::after {
-                animation: none !important;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Er. Md. Khursid Alam</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+<body>
+  <header class="header navbar navbar-expand-xl navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="index.html">Er. Khursid</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="service-details.html">Service Details</a></li>
+<li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+<li class="nav-item"><a class="nav-link" href="portfolio-details.html">Portfolio Details</a></li>
+<li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+<li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
+<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
 
-    <!-- Top Scroll Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
-        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 transition-[width] duration-75"></div>
+          <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
+            <a class="btn-whatsapp btn-sm" href="https://wa.me/9779845268652" target="_blank">
+              <i class="bi bi-whatsapp"></i> WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
+  </header>
 
-    <!-- Sticky Navigation Bar -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-                        KA
-                    </div>
-                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
-                        Er. Md. Khursid <span class="text-indigo-600 dark:text-indigo-400">Alam</span>
-                    </span>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary">
-                    <a href="#home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Home</a>
-                    <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">About</a>
-                    <a href="#expertise" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Expertise</a>
-                    <a href="#projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Projects</a>
-                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Contact</a>
-                </nav>
-
-                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
-                <div class="flex items-center gap-2">
-                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors">
-                        <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                        <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                        </svg>
-                    </button>
-
-                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">
-                        Hire Me
-                    </a>
-
-                    <button id="mobile-menu-btn" aria-label="Open Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
-                </div>
+  <main>
+    
+      <section class="hero">
+        <div class="container">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-6">
+              <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill">Software Engineer • Bara, Nepal</span>
+              <h1 class="display-5 fw-bold">Er. Md. Khursid Alam</h1>
+              <p class="lead text-white-50">Building scalable web applications, multi-role management systems.</p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="contact.html" class="btn btn-info text-dark fw-semibold rounded-pill px-4 py-2">Contact Me</a>
+                <a href="https://wa.me/9779845268652" target="_blank" class="btn-whatsapp"><i class="bi bi-whatsapp"></i> +977 9845268652</a>
+              </div>
+              <p class="mt-4 small text-white-50"><i class="bi bi-geo-alt-fill text-info me-1"></i> Bishrampur Rural Municipality - 3, Bara, Nepal</p>
             </div>
+            <div class="col-lg-6 text-center">
+              <img src="khursid.png" alt="Er. Md. Khursid Alam" class="img-fluid hero-img animated" onerror="this.src='https://placehold.co/460x480/37517e/ffffff?text=Er.+Md.+Khursid+Alam'">
+            </div>
+          </div>
         </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-xl">
-            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
-            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
-            <a href="#expertise" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Expertise</a>
-            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Projects</a>
-            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+      </section>
+      <section class="container py-5">
+        <div class="row g-4">
+          <div class="col-md-4"><div class="card-box"><h4>10 Separate Pages</h4><p class="text-muted mb-0">Every page is a real HTML file inside the ZIP archive.</p><a href="services.html" class="d-inline-block mt-2">Explore Services &rarr;</a></div></div>
+          <div class="col-md-4"><div class="card-box"><h4>Portfolio &amp; Details</h4><p class="text-muted mb-0">Filterable project cards linked directly to detailed case studies.</p><a href="portfolio.html" class="d-inline-block mt-2">View Portfolio &rarr;</a></div></div>
+          <div class="col-md-4"><div class="card-box"><h4>Direct WhatsApp</h4><p class="text-muted mb-0">Instant support on +977 9845268652 from every page.</p><a href="contact.html" class="d-inline-block mt-2">Go to Contact &rarr;</a></div></div>
         </div>
-    </header>
+      </section>
+    
+  </main>
 
-    <main>
-        <!-- 1. HERO SECTION (Compact Left Text + Large Right Photo) -->
-        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-14 overflow-hidden bg-grid-pattern">
-            <!-- Interactive Engineering Mesh Canvas -->
-            <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
-
-            <!-- Ambient Background Glow Orbs -->
-            <div class="absolute top-1/4 -left-32 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/15 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-                    <!-- Compact Left Hero Text Content -->
-                    <div class="lg:col-span-4 text-center lg:text-left space-y-4 order-2 lg:order-1">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                            </span>
-                            Engineering & Architecture
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <h1 class="font-display text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                                Er. MD. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-400">KHURSID ALAM</span>
-                            </h1>
-                            <p class="font-display text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 min-h-[1.5rem]">
-                                <span id="typed-role" class="typing-cursor">Software Engineer</span>
-                            </p>
-                        </div>
-
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
-                            Scalable web platforms, resilient backends, and automation workflows.
-                        </p>
-
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                            <a href="#projects" class="magnetic-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all">
-                                Projects
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                </svg>
-                            </a>
-                            <a href="#contact" class="magnetic-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
-                                Contact
-                            </a>
-                        </div>
-
-                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
-                            <span>knowingsoft786@gmail.com</span>
-                            <span class="hidden sm:inline">•</span>
-                            <span>+977 9845268652</span>
-                        </div>
-                    </div>
-
-                    <!-- Large Right Hero Portrait (khursid.png) -->
-                    <div class="lg:col-span-8 flex justify-center order-1 lg:order-2">
-                        <div id="portrait-frame" class="relative w-full max-w-3xl h-[360px] sm:h-[460px] lg:h-[560px] xl:h-[600px] flex items-center justify-center animate-float">
-                            <div class="absolute -inset-3 portrait-glow rounded-[2.5rem] blur-2xl"></div>
-                            <div class="absolute inset-0 rounded-[2rem] border border-indigo-500/20 dark:border-indigo-400/20 rotate-1 transition-transform duration-500"></div>
-
-                            <div class="relative w-full h-full rounded-[2rem] bg-gradient-to-b from-slate-200/70 via-indigo-50/40 to-white/90 dark:from-slate-800/80 dark:via-slate-900/90 dark:to-slate-950 border border-white/60 dark:border-slate-700/70 shadow-2xl shadow-indigo-900/20 overflow-hidden">
-                                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 z-10"></div>
-
-                                <img
-                                    src="khursid.png"
-                                    alt="Portrait of Er. MD. KHURSID ALAM"
-                                    class="w-full h-full object-cover object-top select-none"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/1200x900/1e293b/818cf8?text=Er.+Khursid+Alam';"
-                                >
-                            </div>
-
-                            <div class="absolute -bottom-4 left-4 sm:left-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-3 z-20">
-                                <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Code · Build · Innovate</p>
-                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Software Engineer & Architect</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+  <footer class="footer">
+    <div class="footer-links-directory py-4">
+      <div class="container">
+        <div class="row g-4">
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Quick Links</span>
+              <span class="footer-link-badge">22</span>
             </div>
-        </section>
-
-        <!-- 2. ABOUT SECTION -->
-        <section id="about" class="py-20 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
-
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">
-                            <span class="w-8 h-0.5 bg-indigo-600 dark:bg-indigo-400 rounded-full"></span>
-                            About Me
-                        </div>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-                            Engineering reliable software systems from database to UI.
-                        </h2>
-                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-                            I am <strong class="text-slate-900 dark:text-white">Er. MD. KHURSID ALAM</strong>, a software engineer focused on turning complex operational workflows into fast, maintainable applications. My work spans role-based portals, relational data modeling, API integrations, and responsive front-end interfaces.
-                        </p>
-                        <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
-                            I prioritize strict tenant/role isolation, predictable state and session lifecycles, automated reporting exports, and clean developer ergonomics.
-                        </p>
-
-                        <div class="flex flex-wrap gap-3 pt-2">
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                </svg>
-                                Nepal / Remote & Global Teams
-                            </span>
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                </svg>
-                                Full-Stack & Technical Consulting
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Key Stats Grid (Animated Counters) -->
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
-                        <div class="tilt-card p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40">
-                            <p class="stat-num font-display text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400" data-target="5" data-suffix="+">0+</p>
-                            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Years Shipping</p>
-                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Production web apps</p>
-                        </div>
-                        <div class="tilt-card p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40">
-                            <p class="stat-num font-display text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400" data-target="25" data-suffix="+">0+</p>
-                            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Systems Delivered</p>
-                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">End-to-end execution</p>
-                        </div>
-                        <div class="tilt-card p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40">
-                            <p class="stat-num font-display text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400" data-target="12" data-suffix="+">0+</p>
-                            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Stack & Tooling</p>
-                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">APIs, DBs & UI</p>
-                        </div>
-                        <div class="tilt-card p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40">
-                            <p class="stat-num font-display text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400" data-target="99" data-suffix="%">0%</p>
-                            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Reliability Focus</p>
-                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Auth, audit & uptime</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. EXPERTISE / SKILLS SECTION -->
-        <section id="expertise" class="py-20 sm:py-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                    <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-3">
-                        Core Capabilities
-                    </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                        Software Engineering Expertise
-                    </h2>
-                    <p class="mt-4 text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-                        Practical engineering across application architecture, backend security, workflow automation, and performance tuning.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-                    <div class="tilt-card group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">Full-Stack Web</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Responsive interfaces paired with server-rendered and API-driven applications built for speed.
-                        </p>
-                        <ul class="space-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>PHP, JS (ES6+) & Tailwind</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Role-Based Dashboards</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Accessible UI & Forms</li>
-                        </ul>
-                    </div>
-
-                    <div class="tilt-card group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582 4 8 4s8-1.79 8-4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">Backend & Data</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Relational schema design, tenant isolation, session security, and audit-ready transaction flows.
-                        </p>
-                        <ul class="space-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>SQL & Multi-Tenant Scoping</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Session & Timeout Guards</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>CSV / Excel / Doc Exports</li>
-                        </ul>
-                    </div>
-
-                    <div class="tilt-card group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">Automation & APIs</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Streamlining operational reporting, geolocation capture, and repeatable deployment pipelines.
-                        </p>
-                        <ul class="space-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>REST & Webhook Integration</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Batch Report Generators</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Release Packaging</li>
-                        </ul>
-                    </div>
-
-                    <div class="tilt-card group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">Systems & QA</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Debugging edge cases, profiling queries, and hardening software against regressions.
-                        </p>
-                        <ul class="space-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Root-Cause Debugging</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Query & Render Profiling</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Audit & Error Telemetry</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. FEATURED PROJECTS SECTION -->
-        <section id="projects" class="py-20 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-3">
-                            Selected Work
-                        </div>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                            Featured Projects
-                        </h2>
-                    </div>
-
-                    <!-- Interactive Filter Pills -->
-                    <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-                        <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all">All</button>
-                        <button data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Architecture</button>
-                        <button data-filter="automation" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Automation</button>
-                        <button data-filter="research" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Systems</button>
-                    </div>
-                </div>
-
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
-                    <!-- Project 1 -->
-                    <article data-category="design" data-project-id="0" class="tilt-card project-card group flex flex-col rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/50 shadow-sm hover:shadow-xl">
-                        <div class="relative h-48 bg-gradient-to-br from-indigo-600 to-blue-700 p-6 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/10 group-hover:scale-125 transition-transform duration-500"></div>
-                            <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Project 01</span>
-                            <svg class="w-10 h-10 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col relative z-10">
-                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                Multi-Role Management Platform
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1">
-                                Scoped portals with strict tenant isolation, session timeout enforcement, audit trails, and direct document exports.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium">Architecture</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">RBAC</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">SQL</span>
-                            </div>
-                            <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline w-fit">
-                                View Details
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Project 2 -->
-                    <article data-category="automation" data-project-id="1" class="tilt-card project-card group flex flex-col rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-blue-500/50 shadow-sm hover:shadow-xl">
-                        <div class="relative h-48 bg-gradient-to-br from-slate-800 to-indigo-900 p-6 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-indigo-400/15 group-hover:scale-125 transition-transform duration-500"></div>
-                            <span class="self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-semibold">Project 02</span>
-                            <svg class="w-10 h-10 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-                            </svg>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col relative z-10">
-                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                Automated Reporting & Export Engine
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1">
-                                Pipeline generating calendar-aware CSV, Excel, and Word downloads with zero browser-preview detours.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-medium">Automation</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Exporters</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Cron</span>
-                            </div>
-                            <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline w-fit">
-                                View Details
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Project 3 -->
-                    <article data-category="research" data-project-id="2" class="tilt-card project-card group flex flex-col rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/50 shadow-sm hover:shadow-xl">
-                        <div class="relative h-48 bg-gradient-to-br from-blue-600 to-cyan-600 p-6 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/15 group-hover:scale-125 transition-transform duration-500"></div>
-                            <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Project 03</span>
-                            <svg class="w-10 h-10 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                            </svg>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col relative z-10">
-                            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                Telemetry & Attendance Stack
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1">
-                                Browser GPS capture, session heartbeat tracking, and resilient error handling for distributed field teams.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-medium">Systems</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Geolocation</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Telemetry</span>
-                            </div>
-                            <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline w-fit">
-                                View Details
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. CONTACT SECTION -->
-        <section id="contact" class="py-20 sm:py-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
-
-                    <div class="lg:col-span-5 space-y-8">
-                        <div>
-                            <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-3">
-                                Get in Touch
-                            </div>
-                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                                Let's build resilient software together.
-                            </h2>
-                            <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Need a custom web platform, workflow automation, or engineering review? Send a message or reach out directly.
-                            </p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <a href="mailto:knowingsoft786@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-colors">
-                                <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Email</p>
-                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">knowingsoft786@gmail.com</p>
-                                </div>
-                            </a>
-
-                            <a href="tel:+9779845268652" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-colors">
-                                <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Phone</p>
-                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">+977 9845268652</p>
-                                </div>
-                            </a>
-
-                            <a href="https://wa.me/9779845268652" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-colors">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.461 3.479 1.336 4.992L2 22l5.203-1.365a9.93 9.93 0 004.828 1.234h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.914 9.914 0 0012.031 2zm5.822 14.133c-.244.687-1.415 1.312-1.946 1.396-.523.082-1.187.116-1.915-.115-.442-.14-1.01-.328-1.737-.642-3.055-1.319-5.051-4.406-5.204-4.61-.153-.204-1.242-1.652-1.242-3.151 0-1.499.785-2.236 1.064-2.542.279-.306.609-.383.812-.383.203 0 .406.002.584.011.187.009.438-.071.686.523.254.609.863 2.103.939 2.256.076.153.127.331.025.535-.102.204-.153.331-.305.51-.153.178-.321.398-.458.535-.153.153-.312.318-.134.624.178.306.791 1.305 1.698 2.113 1.166 1.04 2.149 1.362 2.454 1.515.305.153.483.127.661-.076.178-.204.763-.89.966-1.196.203-.306.406-.255.686-.153.279.102 1.778.839 2.083.991.305.153.508.229.584.357.076.128.076.738-.168 1.425z"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">WhatsApp</p>
-                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">+977 9845268652</p>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="flex items-center gap-3 pt-2">
-                            <a href="https://wa.me/9779845268652" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50 transition-colors">
-                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.461 3.479 1.336 4.992L2 22l5.203-1.365a9.93 9.93 0 004.828 1.234h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.914 9.914 0 0012.031 2zm5.822 14.133c-.244.687-1.415 1.312-1.946 1.396-.523.082-1.187.116-1.915-.115-.442-.14-1.01-.328-1.737-.642-3.055-1.319-5.051-4.406-5.204-4.61-.153-.204-1.242-1.652-1.242-3.151 0-1.499.785-2.236 1.064-2.542.279-.306.609-.383.812-.383.203 0 .406.002.584.011.187.009.438-.071.686.523.254.609.863 2.103.939 2.256.076.153.127.331.025.535-.102.204-.153.331-.305.51-.153.178-.321.398-.458.535-.153.153-.312.318-.134.624.178.306.791 1.305 1.698 2.113 1.166 1.04 2.149 1.362 2.454 1.515.305.153.483.127.661-.076.178-.204.763-.89.966-1.196.203-.306.406-.255.686-.153.279.102 1.778.839 2.083.991.305.153.508.229.584.357.076.128.076.738-.168 1.425z"/></svg>
-                            </a>
-                            <a href="#" aria-label="LinkedIn" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 transition-colors">
-                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                            </a>
-                            <a href="#" aria-label="GitHub" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 transition-colors">
-                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <form id="contact-form" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
-                                    <input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
-                                    <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow">
-                                </div>
-                            </div>
-                            <div>
-                                <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
-                                <input type="text" id="subject" name="subject" required placeholder="Project Inquiry / Collaboration" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow">
-                            </div>
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
-                                <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project or inquiry..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow resize-none"></textarea>
-                            </div>
-                            <button type="submit" class="magnetic-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all">
-                                Send Message
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-            <p>&copy; <span id="current-year"></span> <strong class="text-slate-900 dark:text-white">Er. MD. KHURSID ALAM</strong>. All rights reserved.</p>
-            <p>Designed with precision & modern web standards.</p>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://emis.cehrd.gov.np/login" target="_blank" rel="noopener noreferrer">IEMIS</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://stro.gov.np" target="_blank" rel="noopener noreferrer">Department of Personal Records (Teacher)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://ird.gov.np" target="_blank" rel="noopener noreferrer">आन्तरिक राजस्व विभाग</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://taxpayerportal.ird.gov.np/taxpayer/app.html" target="_blank" rel="noopener noreferrer">IRD Portal</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.nlk.org.np" target="_blank" rel="noopener noreferrer">Citizen Investment Trust</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://epf.org.np/np" target="_blank" rel="noopener noreferrer">कर्मचारी सञ्चय कोष</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://see.gov.np" target="_blank" rel="noopener noreferrer">परीक्षा नियन्त्रण कार्यालय कक्षा-१०</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://neb.gov.np" target="_blank" rel="noopener noreferrer">राष्ट्रिय परीक्षा बोर्ड</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="http://edd.bagamati.gov.np" target="_blank" rel="noopener noreferrer">Education Development Directorate Hetauda</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://etc.mosd.bagamati.gov.np" target="_blank" rel="noopener noreferrer">Education Training Center</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://ero.gov.np" target="_blank" rel="noopener noreferrer">Education Review Office</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://tsc.gov.np" target="_blank" rel="noopener noreferrer">Teacher Service Commision</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://cehrd.gov.np" target="_blank" rel="noopener noreferrer">Center for Education and Human Resource Development</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://mosd.bagamati.gov.np" target="_blank" rel="noopener noreferrer">Ministry of Social Development, Bagamati</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moest.gov.np" target="_blank" rel="noopener noreferrer">Ministry of Education and Sports</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moecdc.gov.np/en" target="_blank" rel="noopener noreferrer">पाठ्यक्रम विकास केन्द्र</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://psc.gov.np/" target="_blank" rel="noopener noreferrer">लोक सेवा आयोग</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://bikashbhusal.com.np/preeti-to-unicode-converter/" target="_blank" rel="noopener noreferrer">Preeti to Unicode</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://bikashbhusal.com.np/unicode-to-preeti-converter" target="_blank" rel="noopener noreferrer">Unicode to Preeti</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://typeshala.rachitdhakal.com.np/" target="_blank" rel="noopener noreferrer">Typeshala 1</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://typeshala.smilepant.com/" target="_blank" rel="noopener noreferrer">Typeshala 2</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://monkeytype.com/" target="_blank" rel="noopener noreferrer">Check your typing Speed</a></li>
+            </ul>
+          </div>
         </div>
-    </footer>
-
-    <!-- Project Details Modal -->
-    <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-start justify-between gap-4 mb-4">
-                <div>
-                    <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-2"></span>
-                    <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-900 dark:text-white"></h3>
-                </div>
-                <button id="close-modal" aria-label="Close Modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Curriculum & Guides</span>
+              <span class="footer-link-badge">4</span>
             </div>
-            <p id="modal-desc" class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
-            <div id="modal-highlights" class="space-y-2 text-sm text-slate-600 dark:text-slate-400 mb-6"></div>
-            <div class="flex flex-wrap justify-end gap-3">
-                <button id="modal-dismiss" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold">Close</button>
-                <a id="modal-inquire" href="#contact" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Inquire About This</a>
-            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moecdc.gov.np/category/specialization-schedule--g-" target="_blank" rel="noopener noreferrer">Specification Grids</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moecdc.gov.np/category/teacher-directory--g-" target="_blank" rel="noopener noreferrer">Teachers Guide</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moecdc.gov.np/category/textbook--g-" target="_blank" rel="noopener noreferrer">Text Book</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://moecdc.gov.np/category/course--g-" target="_blank" rel="noopener noreferrer">Curriculum</a></li>
+            </ul>
+          </div>
         </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Maths-related Websites</span>
+              <span class="footer-link-badge">11</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.geogebra.org/" target="_blank" rel="noopener noreferrer">GeoGebra</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://polypad.amplify.com/p" target="_blank" rel="noopener noreferrer">Mathematics PolyPad</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.mathspad.co.uk/resources.php?interactives=1" target="_blank" rel="noopener noreferrer">Maths Pad (Construction Tools)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.studyfetch.com/" target="_blank" rel="noopener noreferrer">Solve Anything</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.deltamath.com/" target="_blank" rel="noopener noreferrer">DeltaMath</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://math-gpt.org/" target="_blank" rel="noopener noreferrer">Mathgpt (AI video generate)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://notegpt.io/ai-math-video-generator" target="_blank" rel="noopener noreferrer">Notegpt (AI video generate)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://decopy.ai/ai-math-solver/" target="_blank" rel="noopener noreferrer">Decopy AI (Pdf/Image to solve)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Kimi AI (Pdf to solve)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://toytheater.com/math-test/" target="_blank" rel="noopener noreferrer">Learn with Games (for kids)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.kiddoworksheets.com/maths/" target="_blank" rel="noopener noreferrer">Printable Worksheets (All Subjects)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Subject-related Websites</span>
+              <span class="footer-link-badge">6</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://sketchfab.com/" target="_blank" rel="noopener noreferrer">3D Visualization (Science)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://human.biodigital.com/login?returnUrl=/explore" target="_blank" rel="noopener noreferrer">Human Biodigital (Science)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://chemistry-en.nobook.com/" target="_blank" rel="noopener noreferrer">Chemical Experiment (Science)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://stftnepali.blogspot.com/" target="_blank" rel="noopener noreferrer">नेपाली भाषा शिक्षक समिति (For Nepali)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://satellites.pro/Nepal_map" target="_blank" rel="noopener noreferrer">Map of Nepal 3D (For Social)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://earth3dmap.com/" target="_blank" rel="noopener noreferrer">Earth 3D Map (For Social)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Document & Editor AI</span>
+              <span class="footer-link-badge">7</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.sejda.com/pdf-editor" target="_blank" rel="noopener noreferrer">Edit PDF in same format</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://tools.pdf24.org/en/lock-pdf" target="_blank" rel="noopener noreferrer">Protect PDF (Easy)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.sejda.com/encrypt-pdf" target="_blank" rel="noopener noreferrer">Protect PDF 2</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://lightpdf.com/edit-pdf" target="_blank" rel="noopener noreferrer">Chat with PDF (All in one)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://notegpt.io/ai-note-taker" target="_blank" rel="noopener noreferrer">PDF, PPT, YouTube: Summaries (All)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://image.pi7.org/passport-size-photo" target="_blank" rel="noopener noreferrer">Passport size Photo</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.cutout.pro/passport-photo-maker" target="_blank" rel="noopener noreferrer">PP Size Photo, Enhancer (Editor)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>AI Tools & Libraries</span>
+              <span class="footer-link-badge">7</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://archive.org" target="_blank" rel="noopener noreferrer">Big Library</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://phet.colorado.edu" target="_blank" rel="noopener noreferrer">Maths and Sciences Simulation</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer">Notebook LM</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://looma.website/home" target="_blank" rel="noopener noreferrer">Looma Learning platform</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://teacherscopilot.com" target="_blank" rel="noopener noreferrer">Teacher's Copilot</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://arena.ai" target="_blank" rel="noopener noreferrer">AI Tools</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>Audio, Image & Video AI</span>
+              <span class="footer-link-badge">9</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://elevenlabs.io/text-to-speech" target="_blank" rel="noopener noreferrer">Text to Speech (Best)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://lovo.ai/" target="_blank" rel="noopener noreferrer">Nepali text to Speech (Real)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://suno.com/create?signup_source=splashpage&referrer=%2Fhome&redirected_from=signin" target="_blank" rel="noopener noreferrer">Create Music by AI (Suno AI)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://leonardo.ai/" target="_blank" rel="noopener noreferrer">Text to Image AI</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://ideogram.ai/t/explore" target="_blank" rel="noopener noreferrer">Text to 4 Images (Poster Maker)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://app.heygen.com/" target="_blank" rel="noopener noreferrer">Text to Video Generate AI</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">AI Video Generator Free</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://app.animaker.com/dashboard" target="_blank" rel="noopener noreferrer">Stories Visualisation by AI</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://leadde.ai/" target="_blank" rel="noopener noreferrer">PDF to Video Generate by AI</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="footer-link-card">
+            <div class="footer-link-header">
+              <span>E-Educational Websites</span>
+              <span class="footer-link-badge">20</span>
+            </div>
+            <ul class="footer-link-list">
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://mathantics.com" target="_blank" rel="noopener noreferrer">Mathematics Youtube</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://learning.cehrd.gov.np" target="_blank" rel="noopener noreferrer">Sikai Chautari</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.olenepal.org" target="_blank" rel="noopener noreferrer">OLE Nepal</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.pustakalaya.org/ne" target="_blank" rel="noopener noreferrer">E-Library</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.youtube.com/channel/UCrTKRd1F1Ql_61JIEb5BOvA" target="_blank" rel="noopener noreferrer">Virtual Recording Class</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.math-only-math.com/#google_vignette" target="_blank" rel="noopener noreferrer">Mathematics</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://dlc.dwit.edu.np" target="_blank" rel="noopener noreferrer">Deerwalk Learning</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.loc.gov/collections/world-digital-library/about-this-collection" target="_blank" rel="noopener noreferrer">World digital Library</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://directory.doabooks.org" target="_blank" rel="noopener noreferrer">DOAB</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.letsreadasia.org" target="_blank" rel="noopener noreferrer">digital Library for Children</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.nepjol.info" target="_blank" rel="noopener noreferrer">Nepal journals Online</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.nebeducation.com" target="_blank" rel="noopener noreferrer">NEB EDUCATION</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://www.abbythepup.com" target="_blank" rel="noopener noreferrer">Abby The pup</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://pragyapath.com" target="_blank" rel="noopener noreferrer">See Exam</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://thuprai.com/" target="_blank" rel="noopener noreferrer">E-Novels, E-Biography, E-Poetry</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="http://lib.moecdc.gov.np/elibrary/pages/home.php" target="_blank" rel="noopener noreferrer">E-library of CDC</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://elibrary.tucl.edu.np/home" target="_blank" rel="noopener noreferrer">TU Central Library</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://nnl.gov.np/" target="_blank" rel="noopener noreferrer">Nepal National Library (NNL)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library (English E-Books)</a></li>
+            <li><i class="bi bi-caret-right-fill"></i> <a href="https://manybooks.net/" target="_blank" rel="noopener noreferrer">Many Books (English E-Books)</a></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </div>
     </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[80] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200">
-            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 dark:text-emerald-600 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </div>
-            <div>
-                <p id="toast-title" class="text-sm font-bold">Message Sent!</p>
-                <p id="toast-desc" class="text-xs text-slate-300 dark:text-slate-600">Thank you for reaching out. I will reply soon.</p>
-            </div>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <h4 class="fw-bold">Er. Md. Khursid Alam</h4>
+          <p class="mb-1">Software Engineer</p>
+          <p class="mb-1"><i class="bi bi-geo-alt me-1"></i> Bishrampur Rural Municipality - 3, Bara, Nepal</p>
+          <p class="mb-0"><i class="bi bi-whatsapp text-success me-1"></i> <a href="https://wa.me/9779845268652" target="_blank">+977 9845268652</a></p>
         </div>
+        <div class="col-lg-3 col-6">
+         
+          <ul class="list-unstyled">
+            <li><a href="index.html">1. Home</a></li>
+            <li><a href="about.html">2. About</a></li>
+            <li><a href="services.html">3. Services</a></li>
+            <li><a href="service-details.html">4. Service Details</a></li>
+            <li><a href="portfolio.html">5. Portfolio</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-6">
+       
+          <ul class="list-unstyled">
+            <li><a href="portfolio-details.html">6. Portfolio Details</a></li>
+            <li><a href="team.html">7. Team</a></li>
+            <li><a href="downloads.html">8. Downloads</a></li>
+            <li><a href="blog.html">9. Blog</a></li>
+            <li><a href="contact.html">10. Contact</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
+    <div class="copyright text-center">
+      <div class="container">
+        <p class="mb-0">&copy; 2026 <strong>Er. Md. Khursid Alam</strong> — Bishrampur Rural Municipality - 3, Bara, Nepal.</p>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Modular Dynamic JavaScript -->
-    <script>
-        (() => {
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const htmlEl = document.documentElement;
+  <a href="https://wa.me/9779845268652" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 
-            // 1. Footer Year
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-            // 2. Theme Toggle (persisted)
-            const themeToggle = document.getElementById('theme-toggle');
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') htmlEl.classList.remove('dark');
-            else htmlEl.classList.add('dark');
-
-            themeToggle?.addEventListener('click', () => {
-                htmlEl.classList.toggle('dark');
-                localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-            });
-
-            // 3. Mobile Menu
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuOpenIcon = document.getElementById('menu-icon-open');
-            const menuCloseIcon = document.getElementById('menu-icon-close');
-
-            const setMobileMenu = (open) => {
-                mobileMenu?.classList.toggle('hidden', !open);
-                menuOpenIcon?.classList.toggle('hidden', open);
-                menuCloseIcon?.classList.toggle('hidden', !open);
-                mobileMenuBtn?.setAttribute('aria-expanded', String(open));
-            };
-
-            mobileMenuBtn?.addEventListener('click', () => {
-                setMobileMenu(mobileMenu?.classList.contains('hidden'));
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => setMobileMenu(false));
-            });
-
-            // 4. Scroll Progress + Navbar Shadow + Active Link Spy
-            const progressBar = document.getElementById('scroll-progress');
-            const navbar = document.getElementById('navbar');
-            const sections = [...document.querySelectorAll('main section[id]')];
-            const navLinks = [...document.querySelectorAll('.nav-link')];
-
-            const onScroll = () => {
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-                if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-
-                navbar?.classList.toggle('shadow-md', window.scrollY > 12);
-
-                const offset = window.scrollY + 140;
-                let activeId = sections[0]?.id;
-                for (const sec of sections) {
-                    if (sec.offsetTop <= offset) activeId = sec.id;
-                }
-                navLinks.forEach(link => {
-                    link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
-                });
-            };
-            window.addEventListener('scroll', onScroll, { passive: true });
-            onScroll();
-
-            // 5. Typing Role Switcher
-            const typedEl = document.getElementById('typed-role');
-            const roles = ['Software Engineer', 'Systems Architect', 'Problem Solver', 'Full-Stack Builder'];
-            if (typedEl && !prefersReducedMotion) {
-                let roleIdx = 0;
-                let charIdx = roles[0].length;
-                let deleting = false;
-
-                const tick = () => {
-                    const current = roles[roleIdx];
-                    if (!deleting) {
-                        charIdx++;
-                        typedEl.textContent = current.slice(0, charIdx);
-                        if (charIdx === current.length) {
-                            deleting = true;
-                            setTimeout(tick, 1700);
-                            return;
-                        }
-                        setTimeout(tick, 75);
-                    } else {
-                        charIdx--;
-                        typedEl.textContent = current.slice(0, charIdx);
-                        if (charIdx === 0) {
-                            deleting = false;
-                            roleIdx = (roleIdx + 1) % roles.length;
-                            setTimeout(tick, 300);
-                            return;
-                        }
-                        setTimeout(tick, 45);
-                    }
-                };
-                setTimeout(tick, 1800);
-            }
-
-            // 6. Scroll Reveal & Stat Counters
-            const revealEls = document.querySelectorAll('.reveal');
-            const counterEls = document.querySelectorAll('.stat-num');
-            let statsAnimated = false;
-
-            const animateStats = () => {
-                if (statsAnimated) return;
-                statsAnimated = true;
-                counterEls.forEach(el => {
-                    const target = Number(el.dataset.target || 0);
-                    const suffix = el.dataset.suffix || '';
-                    if (prefersReducedMotion) {
-                        el.textContent = `${target}${suffix}`;
-                        return;
-                    }
-                    const duration = 1200;
-                    const start = performance.now();
-                    const step = (now) => {
-                        const t = Math.min(1, (now - start) / duration);
-                        const eased = 1 - Math.pow(1 - t, 3);
-                        el.textContent = `${Math.round(target * eased)}${suffix}`;
-                        if (t < 1) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                });
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        if (entry.target.querySelector('.stat-num')) animateStats();
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-            revealEls.forEach(el => observer.observe(el));
-
-            // 7. 3D Tilt + Spotlight Cards
-            if (!prefersReducedMotion) {
-                document.querySelectorAll('.tilt-card').forEach(card => {
-                    card.addEventListener('pointermove', (e) => {
-                        const rect = card.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        const rx = ((y / rect.height) - 0.5) * -8;
-                        const ry = ((x / rect.width) - 0.5) * 8;
-                        card.style.setProperty('--mx', `${x}px`);
-                        card.style.setProperty('--my', `${y}px`);
-                        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-                    });
-                    card.addEventListener('pointerleave', () => {
-                        card.style.transform = '';
-                    });
-                });
-
-                // Subtle Portrait Parallax
-                const portrait = document.getElementById('portrait-frame');
-                const hero = document.getElementById('home');
-                hero?.addEventListener('pointermove', (e) => {
-                    if (!portrait) return;
-                    const rect = hero.getBoundingClientRect();
-                    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
-                    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
-                    portrait.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-                });
-                hero?.addEventListener('pointerleave', () => {
-                    if (portrait) portrait.style.transform = '';
-                });
-            }
-
-            // 8. Interactive Hero Particle Mesh Canvas
-            const canvas = document.getElementById('hero-canvas');
-            if (canvas && !prefersReducedMotion) {
-                const ctx = canvas.getContext('2d');
-                let width = 0, height = 0;
-                const pointer = { x: -9999, y: -9999 };
-                const nodes = [];
-
-                const resize = () => {
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    width = canvas.clientWidth;
-                    height = canvas.clientHeight;
-                    canvas.width = width * dpr;
-                    canvas.height = height * dpr;
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                    const count = Math.min(55, Math.max(22, Math.floor((width * height) / 26000)));
-                    nodes.length = 0;
-                    for (let i = 0; i < count; i++) {
-                        nodes.push({
-                            x: Math.random() * width,
-                            y: Math.random() * height,
-                            vx: (Math.random() - 0.5) * 0.45,
-                            vy: (Math.random() - 0.5) * 0.45,
-                            r: 1.5 + Math.random() * 1.5
-                        });
-                    }
-                };
-                resize();
-                window.addEventListener('resize', resize);
-                window.addEventListener('pointermove', (e) => {
-                    const r = canvas.getBoundingClientRect();
-                    pointer.x = e.clientX - r.left;
-                    pointer.y = e.clientY - r.top;
-                }, { passive: true });
-
-                const draw = () => {
-                    ctx.clearRect(0, 0, width, height);
-                    const isDark = htmlEl.classList.contains('dark');
-                    const dotColor = isDark ? 'rgba(129, 140, 248, 0.55)' : 'rgba(79, 70, 229, 0.4)';
-
-                    for (let i = 0; i < nodes.length; i++) {
-                        const n = nodes[i];
-                        n.x += n.vx;
-                        n.y += n.vy;
-                        if (n.x < 0 || n.x > width) n.vx *= -1;
-                        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-                        const dxp = n.x - pointer.x;
-                        const dyp = n.y - pointer.y;
-                        const distP = Math.hypot(dxp, dyp);
-                        if (distP < 110 && distP > 0) {
-                            n.x += (dxp / distP) * 0.7;
-                            n.y += (dyp / distP) * 0.7;
-                        }
-
-                        ctx.fillStyle = dotColor;
-                        ctx.beginPath();
-                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                        ctx.fill();
-
-                        for (let j = i + 1; j < nodes.length; j++) {
-                            const m = nodes[j];
-                            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-                            if (dist < 125) {
-                                const alpha = (1 - dist / 125) * (isDark ? 0.22 : 0.16);
-                                ctx.strokeStyle = `rgba(99, 102, 241, ${alpha.toFixed(3)})`;
-                                ctx.lineWidth = 1;
-                                ctx.beginPath();
-                                ctx.moveTo(n.x, n.y);
-                                ctx.lineTo(m.x, m.y);
-                                ctx.stroke();
-                            }
-                        }
-                    }
-                    requestAnimationFrame(draw);
-                };
-                requestAnimationFrame(draw);
-            }
-
-            // 9. Project Filtering
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filter = btn.dataset.filter;
-                    filterBtns.forEach(b => {
-                        const active = b === btn;
-                        b.className = active
-                            ? 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all'
-                            : 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all';
-                    });
-                    projectCards.forEach(card => {
-                        const match = filter === 'all' || card.dataset.category === filter;
-                        card.classList.toggle('hidden', !match);
-                    });
-                });
-            });
-
-            // 10. Project Modal
-            const projectDetails = [
-                {
-                    tag: 'Project 01 • Architecture',
-                    title: 'Multi-Role Management Platform',
-                    desc: 'Role-scoped web application enforcing strict data isolation, idle session timeouts, audit logging, and clean admin/staff workflows.',
-                    highlights: ['• Tenant-scoped queries & RBAC guards', '• 1-hour inactivity auto-logout & session history', '• Standalone modular includes & UI state']
-                },
-                {
-                    tag: 'Project 02 • Automation',
-                    title: 'Automated Reporting & Export Engine',
-                    desc: 'Direct-download reporting pipeline supporting calendar-filtered CSV, Excel, and Word exports without inline browser previewing.',
-                    highlights: ['• Proper attachment headers & filenames', '• BS/AD date-range filtering', '• Repeatable archive & release packaging']
-                },
-                {
-                    tag: 'Project 03 • Systems',
-                    title: 'Telemetry & Attendance Stack',
-                    desc: 'Field-ready check-in system combining browser geolocation capture, heartbeat tracking, and clear one-time flash notifications.',
-                    highlights: ['• Resilient GPS coordinate capture', '• Structured audit trails & device metadata', '• Graceful fallback handling on permission errors']
-                }
-            ];
-
-            const modal = document.getElementById('project-modal');
-            const modalTag = document.getElementById('modal-tag');
-            const modalTitle = document.getElementById('modal-title');
-            const modalDesc = document.getElementById('modal-desc');
-            const modalHighlights = document.getElementById('modal-highlights');
-            const modalInquire = document.getElementById('modal-inquire');
-            const subjectInput = document.getElementById('subject');
-
-            const closeModal = () => {
-                modal?.classList.add('hidden');
-                modal?.classList.remove('flex');
-            };
-
-            document.querySelectorAll('.open-project-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const card = btn.closest('.project-card');
-                    const item = projectDetails[Number(card?.dataset.projectId || 0)];
-                    if (!item || !modal) return;
-                    modalTag.textContent = item.tag;
-                    modalTitle.textContent = item.title;
-                    modalDesc.textContent = item.desc;
-                    modalHighlights.innerHTML = item.highlights.map(h => `<p>${h}</p>`).join('');
-                    modalInquire.onclick = () => {
-                        if (subjectInput) subjectInput.value = `Inquiry: ${item.title}`;
-                        closeModal();
-                    };
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                });
-            });
-
-            document.getElementById('close-modal')?.addEventListener('click', closeModal);
-            document.getElementById('modal-dismiss')?.addEventListener('click', closeModal);
-            modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-            window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-            // 11. Contact Form + Toast
-            const contactForm = document.getElementById('contact-form');
-            const toast = document.getElementById('toast');
-            const toastTitle = document.getElementById('toast-title');
-            const toastDesc = document.getElementById('toast-desc');
-            let toastTimeout;
-
-            const showToast = (title, description) => {
-                if (!toast) return;
-                toastTitle.textContent = title;
-                toastDesc.textContent = description;
-                toast.classList.remove('translate-y-24', 'opacity-0');
-                toast.classList.add('translate-y-0', 'opacity-100');
-                clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
-                    toast.classList.remove('translate-y-0', 'opacity-100');
-                    toast.classList.add('translate-y-24', 'opacity-0');
-                }, 4000);
-            };
-
-            contactForm?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('name')?.value.trim() || '';
-                const email = document.getElementById('email')?.value.trim() || '';
-                if (!name || !email) {
-                    showToast('Missing Fields', 'Please fill out all required fields.');
-                    return;
-                }
-                showToast('Message Sent!', `Thank you, ${name}. Your message has been received.`);
-                contactForm.reset();
-            });
-        })();
-    </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/nav.js"></script>
 </body>
 </html>
